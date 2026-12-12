@@ -31,8 +31,8 @@
         "locator": "The Difference of Consecutive Primes, Duke Mathematical Journal 6 (1940), p. 440. See also equation (3) in Some Problems on the Distribution of Prime Numbers (1955).",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the upper bound in 1940 and restated it by prime index in 1955, where he noted the matching lower bound from the prime number theorem. Harald Cramér and Atle Selberg established weaker estimates assuming the Riemann hypothesis. D. R. Heath-Brown later conjectured an exact leading constant. Skyler Niedzielski formalized a weaker conditional upper bound.",
-        "revision": "e87a0259139db3f08a1a42e70ff2162c443b506c",
-        "sha256": "4cbb2729ec6c6648b0c8c28a4ecc140355981dc9852cfa9a57ffce103408bb9a"
+        "revision": "0fea44acc993d00e49f6a33cc0bfe6429fc92b22",
+        "sha256": "d815ec3d69d97c962b7c9c83cf70aa37071160599303f65991e89eea885b36b8"
       },
       "state": "preparing",
       "target_digest": "bc5188591e06543c35a8e522477a8c24d6a535287c46bc34936671d541c4bf50"
