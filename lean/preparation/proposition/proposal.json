@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime, with $p_1=2$",
+      "id": "prime-enumeration",
+      "lean_fragment": "let primeAt : ℕ → ℕ := fun k => Nat.nth Nat.Prime k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "并令 $d_n=p_{n+1}-p_n$。",
+      "id": "consecutive-gap",
+      "lean_fragment": "((primeAt (k + 1) - primeAt k : ℕ) : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n=1}^{N} d_n^2=O\\!\\left(N(\\log N)^2\\right)\\qquad(N\\to\\infty).$$",
+      "id": "prefix-sum",
+      "lean_fragment": "    (Finset.range N).sum (fun k => ((primeAt (k + 1) - primeAt k : ℕ) : ℝ) ^ 2) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "存在常数 $C>0$ 和 $N_0\\ge 2$，使得对每个整数 $N\\ge N_0$",
+      "id": "constant-and-threshold",
+      "lean_fragment": "∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ 2 ≤ N₀ ∧\n  ∀ N : ℕ, N₀ ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{n=1}^{N}d_n^2\\le C N(\\log N)^2$",
+      "id": "real-upper-bound",
+      "lean_fragment": "    (Finset.range N).sum (fun k => ((primeAt (k + 1) - primeAt k : ℕ) : ℝ) ^ 2) ≤\n      C * (N : ℝ) * (Real.log (N : ℝ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ 和 $N$ 为正整数，$\\log$ 表示自然对数。",
+      "id": "domain-and-natural-logarithm",
+      "lean_fragment": "  ∀ N : ℕ, N₀ ≤ N →\n    (Finset.range N).sum (fun k => ((primeAt (k + 1) - primeAt k : ℕ) : ℝ) ^ 2) ≤\n      C * (N : ℝ) * (Real.log (N : ℝ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound is unconditional.",
+      "id": "unconditional-closed-proposition",
+      "lean_fragment": "def wishpool_target_prop : Prop := (\nlet primeAt : ℕ → ℕ := fun k => Nat.nth Nat.Prime k\n∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ 2 ≤ N₀ ∧\n  ∀ N : ℕ, N₀ ≤ N →\n    (Finset.range N).sum (fun k => ((primeAt (k + 1) - primeAt k : ℕ) : ℝ) ^ 2) ≤\n      C * (N : ℝ) * (Real.log (N : ℝ)) ^ 2\n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fea44acc993d00e49f6a33cc0bfe6429fc92b22",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and Lean proposition encode Erdős’s unconditional upper bound with one constant and one threshold for all sufficiently large prefixes.",
+      "credit": "Paul Erdős proposed the upper bound in 1940 and restated it by prime index in 1955. Harald Cramér and Atle Selberg obtained weaker bounds under the Riemann hypothesis. D. R. Heath-Brown later conjectured the exact leading constant 2. Skyler Niedzielski formalized a weaker conditional upper bound.",
+      "motivation": "Squaring each gap gives large gaps greater weight. The conjecture asks whether the sum over every sufficiently long prefix is bounded by a constant times the number of gaps times the square of its logarithm. The prime number theorem gives a lower bound of the same order.",
+      "statement": "Let $p_n$ be the $n$th prime, with $p_1=2$, and let $d_n=p_{n+1}-p_n$. Prove that $$\\sum_{n=1}^{N} d_n^2=O\\!\\left(N(\\log N)^2\\right)\\qquad(N\\to\\infty).$$ In other words, there are constants $C>0$ and $N_0\\ge 2$ such that $\\sum_{n=1}^{N}d_n^2\\le C N(\\log N)^2$ for every integer $N\\ge N_0$.",
+      "title": "Erdős’s conjecture on the sum of squared gaps between consecutive primes"
+    },
+    "zh": {
+      "contribution": "中英文题面和 Lean 命题把原猜想写成同一个常数和同一个阈值控制所有足够长前缀的无条件上界。",
+      "credit": "保罗·埃尔德什于 1940 年提出该上界，1955 年按素数序号重述。哈拉尔德·克拉默和阿特勒·塞尔伯格给出了依赖黎曼猜想的较弱估计。D. R. 希思-布朗后来猜测精确首项系数为 2。斯凯勒·涅杰尔斯基将一个较弱的条件上界形式化。",
+      "motivation": "间隔取平方后，大间隔在总和中权重更大。这个猜想问，任一足够长的前缀，其平方和能否用间隔数乘以其对数平方的常数倍控制。素数定理给出同阶下界。",
+      "statement": "设 $p_n$ 为第 $n$ 个素数，其中 $p_1=2$，并令 $d_n=p_{n+1}-p_n$。证明 $$\\sum_{n=1}^{N} d_n^2=O\\!\\left(N(\\log N)^2\\right)\\qquad(N\\to\\infty).$$ 换言之，存在常数 $C>0$ 和 $N_0\\ge 2$，使得对每个整数 $N\\ge N_0$ 都有 $\\sum_{n=1}^{N}d_n^2\\le C N(\\log N)^2$。",
+      "title": "埃尔德什关于相邻素数间隔平方和的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210853-340C-SumOfSquaredConsecutivePrimeGapsHasQuadraticLogBound",
+  "review_scope": {
+    "boundary_cases": "首项来自 k=0，对应 3−2=1。末项来自 k=N−1，对应 p_{N+1}−p_N。N=0 或 1 在阈值之外，有限前缀的舍弃对大 O 无影响。",
+    "correspondence": {
+      "conclusion": "统一上界 S(N) ≤ C·N·(log N)²，其中 S(N) 是从 n=1 到 n=N 的 dₙ² 之和。Lean 中先取自然数差，再把差转为实数平方并求和。",
+      "correspondence": "1940 年令 x=p_{N+1}，得右端 O(p_{N+1} log p_{N+1})=O(N(log N)²)。反向取 N=π(x)−1，素数定理给出 N∼x/log x 和 log N∼log x，于是得到原式。将 1965 年的 n<x 取 x=N+1，或用整部与单调性，等价于前 N 项。上界严格或非严格可通过增大常数互换。",
+      "definitions": "pₙ 是按递增顺序的第 n 个素数，p₁=2，dₙ=pₙ₊₁−pₙ。Lean 的 Nat.nth 从零计数，故 primeAt k=pₖ₊₁。Finset.range N 收录 0 到 N−1，Real.log 是自然对数。",
+      "hypotheses": "源式（3）对充分大的整数 N 作断言。固定题面给出 C>0 和整数阈值 N₀≥2。源文在单独段落陈列 RH 条件估计，猜想和目标独立于该条件。",
+      "reviewer": "site-review-4M_ShHoFyFxju-NObcDkkLlxdXEwE3YHkQ9ePlF1yF0",
+      "scope": "仅审 E233 中所有充分大前缀的无条件平方和上界。相邻的互素剩余类间隔问题、已知同阶下界、最大单个间隔和精确渐近系数属于学术背景。其陈述和角色在审核证据中分别核对。",
+      "source_statement": "1940 年第 440 页原句为 “It might be conjectured that the following stronger result also holds:”，其后写 primes ≤ x 的相邻间隔平方和为 O(x log x)。1955 年第 2 页式（3）在 “I conjectured” 后写出序号形式，脚注 10 回引 1940 年原刊。1965 年第 205 页在式（21）之前以 “Very probably” 重述同一上界。 https://users.renyi.hu/~p_erdos/1940-10.pdf#page=3 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2 https://users.renyi.hu/~p_erdos/1965-17.pdf#page=11"
+    },
+    "dependencies": "目标仅导入 Mathlib。使用 Nat.nth、Nat.Prime、Finset.range、实数嵌入与 Real.log。素数定理只用于两种源式的数学转换和说明已知下界。静态核对冻结 Lean 与固定上游声明，未运行 Lean 或 Lake。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/233.lean",
+    "domains": "实数 C、自然数 N₀ 与 N，求和项由自然数素数产生，在 ℝ 中比较。数学下标 n=k+1 为正整数。若将文字里的阈值先读作实数，取上整即可。",
+    "nonvacuity": "素数无限，故每个 N 都有定义良好的 N 个间隔。任意自然数 N₀ 以上仍有无限多个 N。N≥2 保证 N(log N)²>0，且间隔平方和为正。",
+    "preparer": "site-publication-0fea44acc993d00e49f6a33cc0bfe6429fc92b22",
+    "reviewer": "site-review-4M_ShHoFyFxju-NObcDkkLlxdXEwE3YHkQ9ePlF1yF0",
+    "source_sha256": "d815ec3d69d97c962b7c9c83cf70aa37071160599303f65991e89eea885b36b8",
+    "target_digest": "bc5188591e06543c35a8e522477a8c24d6a535287c46bc34936671d541c4bf50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "The Difference of Consecutive Primes, Duke Mathematical Journal 6 (1940), p. 440. See also equation (3) in Some Problems on the Distribution of Prime Numbers (1955).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the upper bound in 1940 and restated it by prime index in 1955, where he noted the matching lower bound from the prime number theorem. Harald Cramér and Atle Selberg established weaker estimates assuming the Riemann hypothesis. D. R. Heath-Brown later conjectured an exact leading constant. Skyler Niedzielski formalized a weaker conditional upper bound.",
+    "revision": "0fea44acc993d00e49f6a33cc0bfe6429fc92b22",
+    "sha256": "d815ec3d69d97c962b7c9c83cf70aa37071160599303f65991e89eea885b36b8"
+  },
+  "source_digest": "d815ec3d69d97c962b7c9c83cf70aa37071160599303f65991e89eea885b36b8",
+  "sources": {
+    "README.md": {
+      "sha256": "d815ec3d69d97c962b7c9c83cf70aa37071160599303f65991e89eea885b36b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet primeAt : ℕ → ℕ := fun k => Nat.nth Nat.Prime k\n∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ 2 ≤ N₀ ∧\n  ∀ N : ℕ, N₀ ≤ N →\n    (Finset.range N).sum (fun k => ((primeAt (k + 1) - primeAt k : ℕ) : ℝ) ^ 2) ≤\n      C * (N : ℝ) * (Real.log (N : ℝ)) ^ 2\n)\n",
+    "state": "preparing",
+    "target_digest": "bc5188591e06543c35a8e522477a8c24d6a535287c46bc34936671d541c4bf50"
+  },
+  "target_id": "proposition"
+}

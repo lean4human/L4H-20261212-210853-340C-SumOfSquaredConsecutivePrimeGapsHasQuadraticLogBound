@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nat.nth Nat.Prime 按递增顺序从零枚举素数，最小素数是 2，因此 primeAt 0 = 2 = p₁。通过 n = k + 1，Lean 的 k = 0 对应双语题面和 1955 年式（3）的起始下标 n = 1，首个间隔由 p₁ = 2 和 p₂ = 3 给出。",
+      "clause": "prime-enumeration",
+      "conclusion": "primeAt k=p_{k+1}，且 primeAt 0=2。",
+      "definitions": "Nat.nth Nat.Prime k 是从零起的有序枚举。",
+      "dependencies": "mathlib-nth.lean 的 nth 定义、nth_eq_orderIsoOfNat、nth_mem_of_infinite 与 nth_strictMono。",
+      "hypotheses": "素数集合无限是已知事实。",
+      "nonvacuity": "枚举对每个 k 都给出一个素数。",
+      "quantifiers": "每个 k∈ℕ 对应 n=k+1≥1。",
+      "scope_and_credit": "1955 年讲义的相邻素数记号和 E233 的第 n 个素数。 https://www.erdosproblems.com/233#content",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项 3−2=1，包括从 2 到 3 的间隔。",
+      "clause": "consecutive-gap",
+      "conclusion": "自然数减法没有截断误差，实数强制转换后平方与原式一致。",
+      "definitions": "第 k 项使用 primeAt (k+1)−primeAt k，即 d_{k+1}。",
+      "dependencies": "Nat.nth_strictMono 用于素数谓词，非负整差的向实数嵌入。",
+      "hypotheses": "strictMono 给出前项严格小于后项。",
+      "nonvacuity": "素数有无限多个，且 primeAt 严格递增，所以对每个 k，相邻两项都存在且 primeAt (k + 1) > primeAt k。自然数减法得到严格正的 d_{k+1}，转成实数后其平方仍为正。连续两个间隔共享一个素数，整列间隔由同一条固定的素数序列确定。",
+      "quantifiers": "求和中每个 k 各取一次相邻项。",
+      "scope_and_credit": "对应 1940 年原文 q_{i+1}−q_i 和 1955 年讲义第 1 页的 d_n 定义。 https://users.renyi.hu/~p_erdos/1940-10.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最后一项使用 p_N 与 p_{N+1}。1940 年的值截断选择 x=p_{N+1} 正好包含此项。",
+      "clause": "prefix-sum",
+      "conclusion": "Finset.range N 遍历 k = 0 到 N−1。换元 n = k + 1 后，每一项恰为 d_n²，且 n = 1 到 N 各出现一次。首项为 (p₂−p₁)²，末项为 (p_{N+1}−p_N)²，因此 Lean 的实数和等于 1955 年式（3）及双语题面的完整前缀平方和。",
+      "definitions": "Finset.range N 包含 k=0,…,N−1，换元 n=k+1。",
+      "dependencies": "Finset.range 和自然数素数枚举。",
+      "hypotheses": "没有间隔大小筛选，所有项取平方。",
+      "nonvacuity": "N≥2 时有至少两项，素数枚举无限。",
+      "quantifiers": "每个满足阈值的 N 汇总恰好 N 项。",
+      "scope_and_credit": "1955 年式（3）与 Bloom E233 均使用完整前缀。 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的前提 N₀ ≤ N 在 N = N₀ 时由自反性成立，故上界从阈值本身开始适用，与双语题面的 N ≥ N₀ 一致。若把原文的充分大范围写成 N > M，取整数阈值 N₀ = max(2, ⌊M⌋ + 1) 即可覆盖一个满足原条件的尾部。",
+      "clause": "constant-and-threshold",
+      "conclusion": "可把任何充分大阈值增至至少 2。若最初用实数阈值，取上整。",
+      "definitions": "C 是大 O 的统一常数，N₀ 是同一个下界。",
+      "dependencies": "使用 ℕ 上的最终量词和实数正性。",
+      "hypotheses": "1955 年式（3）和双语题面的大 O 上界都允许选取正实数 C，并把充分大的整数阈值提高到至少 2，因为提高阈值只缩小需要覆盖的前缀长度范围。Lean 在全称量词之前联合选取 C 和 N₀，二者可以相互关联。选定后，同一对见证适用于每个 N ≥ N₀。",
+      "nonvacuity": "每个 N₀ 以上都有无限多个自然数。",
+      "quantifiers": "∃C∈ℝ，∃N₀∈ℕ，之后 ∀N∈ℕ 且 N≥N₀。",
+      "scope_and_credit": "对应源文 1955 年式（3）的统一 c 及 E233 的 Vinogradov 记号。 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "排除 log 1=0 的有限情形。",
+      "clause": "real-upper-bound",
+      "conclusion": "方向为平方和 ≤ C N(log N)²。源式的严格上界可把 C 放宽，反向也可由严格界推出非严格界。",
+      "definitions": "右侧为 C×实数 N×自然对数的平方。",
+      "dependencies": "Real.log、幂、ℕ→ℝ 强制转换、实数 ≤。",
+      "hypotheses": "N≥2 使比较函数为正。",
+      "nonvacuity": "∑d_n² 随 N 增长，约束其归一化值最终有统一上界。",
+      "quantifiers": "同一个 C 控制各个允许的 N。",
+      "scope_and_credit": "Erdős 1955 年式（3）的上界。已知同阶下界说明量级目标。 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 合法且对应 n=1，N=0、1 在阈值之外。",
+      "clause": "domain-and-natural-logarithm",
+      "conclusion": "平方和与上界在 ℝ 中比较。",
+      "definitions": "原文 n=k+1 与 N 取正整数，Real.log 是自然对数。",
+      "dependencies": "Mathlib 自然数、实数与对数。",
+      "hypotheses": "目标以 N≥N₀≥2 实现正整数意义下的最终约束。",
+      "nonvacuity": "参数来自标准自然数、实数与素数。",
+      "quantifiers": "N 与内部 k 的 Lean 类型均为 ℕ，零基 k 只作内部索引。",
+      "scope_and_credit": "自然对数与冻结双语一致。固定底数的等价变化只改变常数。 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "充分大阈值仅消去有限例外，可用于原始大 O 断言。",
+      "clause": "unconditional-closed-proposition",
+      "conclusion": "固定命题表达 E233 的无条件上界。",
+      "definitions": "目标是闭合 Prop，素数枚举为局部定义。",
+      "dependencies": "只静态核读目标及 Mathlib 接口。固定上游 `Erdos233.erdos_233` 为同一函数和尺度的 atTop 大 O。",
+      "hypotheses": "没有 RH、零点对关联、Hardy–Littlewood 或间隔截断前提。",
+      "nonvacuity": "目标及其否定各自给出精确原问的肯定或否定判据。",
+      "quantifiers": "量化对象只有 C、N₀、N 及有限求和指标。",
+      "scope_and_credit": "按 Erdős 1940 年的原始猜想归功。精确常数 2、条件结果、下界与形式化旁支均已核对文献角色。 https://users.renyi.hu/~p_erdos/1940-10.pdf#page=3 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/233.lean",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0baacfbb64e40302eab65db3b92802d61bfe4f7e009220c3f6daa8bcd5161c3a",
+  "repository": "lean4human/L4H-20261212-210853-340C-SumOfSquaredConsecutivePrimeGapsHasQuadraticLogBound",
+  "reviewer_operation": "site-review-4M_ShHoFyFxju-NObcDkkLlxdXEwE3YHkQ9ePlF1yF0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标与同版管理详情均为 revision 3。仓库 URL 与管理详情的固定发布路径一致。按冻结 Target.lean 原始字节核对 SHA-256，结果为 bc5188591e06543c35a8e522477a8c24d6a535287c46bc34936671d541c4bf50。管理详情的 Lean 命题体与实际文件内的正文相同。两种题名、题面、假设及原始出处与冻结 README 对应，双语主题均为数论。\n\n以指定 KaTeX 0.19.1 对冻结 README 的两种题面、假设逐式调用 renderToString，启用 throwOnError、strict=error 和 HTML+MathML 输出。每种语言 9 处题面公式及 3 处假设公式，含 1 处独立公式，共 24 处通过。分隔符和正文反斜线检查通过。中英文同字段的公式集合逐字相同，N≥N₀ 与不等式在各自语言中按不同语序出现。逐式核对 p₁、两个相邻下标、求和范围、向无穷、正性、阈值、平方和上界方向。\n\n1940 年第 440 页取 q₁<⋯<qᵥ 为不超过 x 的素数，求 i=1 至 v−1 的间隔平方和 O(x log x)。此前 Cramér 的引文是 RH 下对满足 d>(log q)³ 的间隔的一次和估计。1955 年第 1 页定义 dₙ=pₙ₊₁−pₙ，第 2 页式（3）给出 Σ_{k=1}^N d_k² < cN(log N)²，脚注 10 具体回指 1940 年原刊。1965 年第 205 页只取式（21）前的上界。三处与 E233 主陈述的位置、范围和年份一致。登记 Paul Erdős、1940 年、open-question 和 conjecture 相符。八条引文中原刊的 original-conjecture 及 origin 归属正确，1955、1965 与 Bloom 三条分别定位重述或题库索引。 https://users.renyi.hu/~p_erdos/1940-10.pdf#page=3 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2 https://users.renyi.hu/~p_erdos/1965-17.pdf#page=11 https://www.erdosproblems.com/233#content\n\n已知下界来自柯西–施瓦茨与素数定理。Σ_{n=1}^N d_n=p_{N+1}−2，故 Σd_n²≥(p_{N+1}−2)²/N ≫ N(log N)²。固定上游 lower_bound 及 AlphaProof 链接所指的证明方向都是下界。若上界成立，由单项 d_N²≤Σd_n² 得 d_N≪√N log N。书面下界、固定上游下界和这个单项后果均不构成本题的完整解答。 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/233.lean https://www.erdosproblems.com/233#content\n\nCramér 期刊档案给出 Acta Arithmetica 2 (1936), 23–46。第 45 页式（57）后明载 RH 下以 p_n≤x 截断的 O(x(log x)^{3+ε})（每个 ε>0），按序号为 O(N(log N)^{4+ε})。埃尔德什讲义另以四次对数表述条件背景。Selberg 的条件改进见 Heath-Brown 第 86 页以及 Funkhouser、Goldston 和 Ledoan 第 11 页推论 2、定理 4，分别给 O(x(log x)³) 及加权 O((log x)³)，后者也说明 Bloom 的按序号加权 O((log N)⁴)。这些依据支持归功栏的「较弱条件估计」。 https://doi.org/10.4064/aa-2-1-23-46 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=2 https://matwbn.icm.edu.pl/ksiazki/aa/aa41/aa4118.pdf#page=2 https://arxiv.org/pdf/1802.07609v1#page=11\n\nHeath-Brown 第 87 页推论 3 需 RH 和式（5）的统一零点对关联界，得到值截断的 O(x(log x)²)。他在定理 3 之前另猜测精确渐近式 2x log x。Funkhouser–Goldston–Ledoan，arXiv:1802.07609v1（2018-02-21）第 14 页推论 5 也明确要求 RH 加 Bounded F(α) 猜想。第 16 页定理 8 假设两种 Hardy–Littlewood 素数元组条件，并保留 d_n≥x^{1/4−δ} 的平方和余项。两条所存书目及定位相符，适用的角色为背景。 https://matwbn.icm.edu.pl/ksiazki/aa/aa41/aa4118.pdf#page=2 https://arxiv.org/pdf/1802.07609v1#page=11\n\nPalomar v1 于 2026-12-10 登记 Skyler Niedzielski 的条件证明。固定 Solution.lean 第 39–42 行与登记摘要相符，声明接受 RiemannHypothesis，结论是 O(N(log N)⁴)。旁支是单个素数间隔的条件界。管理详情中 Cramér、Heath-Brown、Funkhouser–Goldston–Ledoan 和 Palomar 四条引文均为背景，当前引文没有 written-proof 或 prior-solution，符合该精确上界的证据覆盖。 https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000052 https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/a79b03d35fe67f323ccccccca794b8ac691c2912/Palomar/Cramer1936PrimeGapsRH/Solution.lean#L39-L42\n\n截至 2026-12-12 UTC（12-13 新加坡时间）核对的 E233 页面仍给出该提问，页面列出的证明阐释和解答申报均为 0。固定 Formal Conjectures 的精确主声明标记 research open，正文为占位。主声明评注把猜想归给 Heath-Brown，历史归属以 Erdős 的 1940 年原刊和 1955 年自引为准。Alpöge 的 2026 年札记报告 RH 证明主张，Clay 将 RH 列为 Active problems。已核材料无法核实该主张的正式验收。即便采用 RH，固定上游该条旁支也只写四次对数。对 E233 的无条件二次对数上界，现有可核材料仍支持开放状态。 https://www.erdosproblems.com/233#content https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/233.lean https://alpo.ge/remark.pdf https://www.claymath.org/millennium-problems/",
+  "source_digest": "d815ec3d69d97c962b7c9c83cf70aa37071160599303f65991e89eea885b36b8",
+  "target_id": "proposition"
+}
